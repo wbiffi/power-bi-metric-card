@@ -1,0 +1,29 @@
+/// Windows for the buttons. Deliberately unrelated: it only drives the measures.
+table 'Look Back'
+	lineageTag: 0eae6973-f339-4ce5-af2d-84b9c4b13d0a
+
+	column Window
+		dataType: string
+		sortByColumn: 'Sort Order'
+		lineageTag: ce758331-782a-465d-b497-a2443d7286b6
+		summarizeBy: none
+		sourceColumn: Window
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ec851a5-e672-4822-9dc7-59b8bd31dfdb
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+	partition 'Look Back' = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMldISawsVtJRMlSK1YlWMjaA8Y3AfEs43xjMNzRSyM3PK8kAiZiARRxzcoBsU6XYWAA=", BinaryEncoding.Base64), Compression.Deflate)), {"Window", "Sort Order"}),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Window", type text}, {"Sort Order", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

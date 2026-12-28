@@ -1,0 +1,38 @@
+{
+  "report": "My Report.Report",
+  "page": "Overview",
+  "size": "tile",
+  "period": { "column": "Period[Period]", "values": ["1W", "1M", "3M", "1Y", "ALL"], "default": "1Y" },
+  "dates": { "start": "Sales[Period Start Date]", "end": "Sales[As Of Date]" },
+  "footer": "Source: sales system.",
+  "lineKey": "Solid line: actual. Dotted line: target or last year.",
+  "cards": [
+    {
+      "title": "Sales",
+      "value": "Sales[Total Sales]",
+      "valueFormat": "$#,0",
+      "subtitle": "Sales[Sales Change Text]",
+      "sign": "Sales[Sales Change]",
+      "line": "Sales[Sales Line]",
+      "lineLabel": "sales",
+      "baseline": "Sales[Target Line]",
+      "baselineLabel": "target",
+      "baselineStep": false,
+      "date": "Date[Date]"
+    },
+    {
+      "title": "Costs",
+      "value": "Sales[Total Costs]",
+      "valueFormat": "$#,0",
+      "subtitle": "Sales[Costs Change Text]",
+      "sign": "Sales[Costs Change]",
+      "lowerIsBetter": true,
+      "line": "Sales[Costs Line]",
+      "lineLabel": "costs",
+      "baseline": "Sales[Costs Last Year Line]",
+      "baselineLabel": "last year",
+      "baselineStep": false,
+      "date": "Date[Date]"
+    }
+  ]
+}

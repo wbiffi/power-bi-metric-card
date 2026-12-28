@@ -1,0 +1,7 @@
+relationship 'Store Sales to Calendar'
+	fromColumn: 'Store Sales'.Day
+	toColumn: Calendar.Day
+
+relationship 'Sales Target to Calendar'
+	fromColumn: 'Sales Target'.Day
+	toColumn: Calendar.Day

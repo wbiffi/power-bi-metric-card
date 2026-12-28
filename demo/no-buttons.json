@@ -1,0 +1,12 @@
+{
+  "report": "Sales demo.Report",
+  "page": "No buttons",
+  "size": "small",
+  "footer": "Synthetic data. Not investment advice.",
+  "cards": [
+    { "title": "Sales", "value": "Store Sales[Sales]", "subtitle": "Store Sales[Sales Change Text]", "sign": "Store Sales[Sales Change]",
+      "line": "Store Sales[Sales Running Total]", "lineLabel": "sales", "baseline": "Store Sales[Target Running Total]", "baselineLabel": "target", "baselineStep": false, "date": "Calendar[Day]" },
+    { "title": "Costs", "value": "Store Sales[Costs]", "note": "All shops, since January 2024",
+      "line": "Store Sales[Costs Running Total]", "lineLabel": "costs", "date": "Calendar[Day]" }
+  ]
+}

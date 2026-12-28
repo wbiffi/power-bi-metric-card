@@ -1,0 +1,12 @@
+{
+  "report": "Sales demo.Report",
+  "page": "Costs card",
+  "size": "large",
+  "period": { "column": "Look Back[Window]", "values": ["7 days", "30 days", "90 days", "12 months", "All"], "default": "12 months" },
+  "dates": { "start": "Store Sales[First Day Shown]", "end": "Store Sales[As Of Date]" },
+  "footer": "Synthetic data. Not investment advice.",
+  "cards": [
+    { "title": "Costs", "value": "Store Sales[Costs]", "subtitle": "Store Sales[Costs Change Text]", "sign": "Store Sales[Costs Change]", "lowerIsBetter": true,
+      "line": "Store Sales[Costs Running Total]", "lineLabel": "costs", "baseline": "Store Sales[Costs Last Year Running Total]", "baselineLabel": "last year", "baselineStep": false, "date": "Calendar[Day]" }
+  ]
+}

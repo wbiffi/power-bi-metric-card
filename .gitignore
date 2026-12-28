@@ -1,0 +1,7 @@
+# Power BI: personal settings and cached data
+**/.pbi/
+
+# System files
+.DS_Store
+Thumbs.db
+node_modules/

@@ -1,0 +1,19 @@
+{
+  "report": "Sales demo.Report",
+  "page": "Sales tiles",
+  "size": "tile",
+  "period": { "column": "Look Back[Window]", "values": ["7 days", "30 days", "90 days", "12 months", "All"], "default": "90 days" },
+  "dates": { "start": "Store Sales[First Day Shown]", "end": "Store Sales[As Of Date]" },
+  "footer": "Synthetic data. Not investment advice.",
+  "lineKey": "Solid line: actual. Dotted line: target, or last year for costs.",
+  "cards": [
+    { "title": "Sales", "value": "Store Sales[Sales]", "subtitle": "Store Sales[Sales Change Text]", "sign": "Store Sales[Sales Change]",
+      "line": "Store Sales[Sales Running Total]", "lineLabel": "sales", "baseline": "Store Sales[Target Running Total]", "baselineLabel": "target", "baselineStep": false, "date": "Calendar[Day]" },
+    { "title": "Costs", "value": "Store Sales[Costs]", "subtitle": "Store Sales[Costs Change Text]", "sign": "Store Sales[Costs Change]", "lowerIsBetter": true,
+      "line": "Store Sales[Costs Running Total]", "lineLabel": "costs", "baseline": "Store Sales[Costs Last Year Running Total]", "baselineLabel": "last year", "baselineStep": false, "date": "Calendar[Day]" },
+    { "title": "Sales vs target", "value": "Store Sales[Sales vs Target]", "valueFormat": "▲ +$#,0;▼ -$#,0;$#,0", "valueSign": "Store Sales[Sales vs Target]", "note": "The gap between the two lines",
+      "line": "Store Sales[Sales Running Total]", "lineLabel": "sales", "baseline": "Store Sales[Target Running Total]", "baselineLabel": "target", "baselineStep": false, "band": true, "date": "Calendar[Day]" },
+    { "title": "Costs as % of sales", "value": "Store Sales[Cost % of Sales]", "note": "Lower is better", "barFormat": "0.0%",
+      "bars": [ { "label": "This year", "value": "Store Sales[Cost % of Sales]" }, { "label": "Last year", "value": "Store Sales[Cost % Last Year]", "color": "muted" } ] }
+  ]
+}
