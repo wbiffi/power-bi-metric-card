@@ -17,11 +17,15 @@ description: Builds metric cards (title, big value, green or red change line, sm
 
 Each large or small card has its own period buttons, and buttons on a page filter every visual on it. That is why only one fits per page. Without `period`, several can share a page.
 
+## Commands
+
+`<skill>` below is this skill's own folder. Give the scripts their full path, because the working folder is usually the user's project. Quote paths that contain spaces.
+
 ## Setup for a new model
 
 Do this the first time the skill meets a model. Skip it when a working spec for the same model exists.
 
-1. **List what the model has:** `node scripts/list_model.js "<Report or SemanticModel folder>"`. For a published model, list the measures with a semantic model tool.
+1. **List what the model has:** `node "<skill>/scripts/list_model.js" "<Report or SemanticModel folder>"`. For a published model, list the measures with a semantic model tool.
 2. **Match measures to the card** and show the user this table, filled in:
 
    | Card part | Needed? | Measure or column |
@@ -46,10 +50,15 @@ Do this the first time the skill meets a model. Skip it when a working spec for 
 
 1. **Check the measures.** The cards only display measures; they never calculate. Each metric needs its own value measure, and a change-line measure that returns finished text with a sign and arrow, such as "▲ +$12,000 (+8.0%) vs last year". If one is missing, go through the setup above.
 2. **Make sure the report is closed in Power BI Desktop.** Desktop overwrites file edits when it saves. Ask the user to save and close it.
-3. **Write the spec.** Start from `references/example-spec.json`. `report` is relative to the spec file. References look like `Table[Name]`.
-4. **Preview the colors:** `node scripts/build_cards.js spec.json --dry-run`. It checks every name against the model and prints the colors chosen and their contrast. Read the warnings: an unknown option is ignored, and parts left out are listed.
-5. **Build:** the same command without `--dry-run`. It adds a new page and never changes existing pages unless told to.
-6. **Validate, open and look.** Run `powerbi-report-author validate`, then open the report and take a screenshot with `powerbi-desktop`. Both are optional npm packages (`@microsoft/powerbi-report-authoring-cli` and `@microsoft/powerbi-desktop-bridge-cli`). If one is missing, say which check was skipped, and ask the user to open the report and look. Validation passes on cards that look wrong, so the picture is the real check. Look for cut-off text, especially in the change line, and try the period with the longest text.
+3. **Write the spec.** Start from `references/example-spec.json`. `report` is relative to the spec file. References look like `Table[Name]`. For `period.default`, pick the period the user named; otherwise the one the report's other pages use, or one long enough to show a trend. Say which one you picked.
+4. **Preview the colors:** `node "<skill>/scripts/build_cards.js" "<spec.json>" --dry-run`. It checks every name against the model and prints the colors chosen and their contrast. Read the warnings: an unknown option is ignored, and parts left out are listed.
+5. **Build:** the same command without `--dry-run`. It adds a new page and never changes existing pages unless told to. The report will now open on the new page, so tell the user.
+6. **Validate:** `powerbi-report-author validate "<Report folder>"`. Validation passes on cards that look wrong, so the picture in step 8 is the real check.
+7. **Open the report and find its window.** Run `powerbi-desktop open "<file.pbip>"`, then `powerbi-desktop status`. Pick the instance whose `currentFilePath` is exactly this report, and pass its `pid` as `--pid` to every `reload` and `screenshot`. Do not rely on the pid that `open` prints: with two reports open it can belong to the other one, even one with the same name. If no path matches yet, wait and run `status` again. Never reload or close a window you did not open.
+8. **Load the data, then look.** A report that was just downloaded or never saved with data opens empty. Refresh it with a semantic model tool connected to that same window, or ask the user to press Refresh. Window titles can be identical, so match the connection by process: the parent of its `msmdsrv.exe` is the `pid` from step 7. If you cannot tell them apart, ask the user to refresh. Then run `powerbi-desktop screenshot <page id> --pid <pid> --output "<file.png>"`. The page id is in `status`. A screenshot can be taken before the visuals have finished loading, so if something is empty, wait a few seconds and take it again before treating it as a fault. Look for cut-off text, especially in the change line.
+9. **Look at the other periods too**, at least the one with the longest text and the longest one, which may have nothing to compare with. Without clicking: change `period.default` in the spec, build with `--rebuild`, reload with `--pid`, wait, and take the screenshot. Then put the default back, rebuild and reload. Say that the buttons themselves were not clicked.
+
+`powerbi-report-author` and `powerbi-desktop` are optional npm packages (`@microsoft/powerbi-report-authoring-cli` and `@microsoft/powerbi-desktop-bridge-cli`). If one is missing, say which check was skipped, and ask the user to open the report and look.
 
 ## Spec options
 
